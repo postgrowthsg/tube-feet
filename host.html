@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tube Feet · controls</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  main { max-width: 640px; margin: 0 auto; padding: 20px 18px 60px; display: flex; flex-direction: column; gap: 22px; }
+  section { display: flex; flex-direction: column; gap: 12px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .box { border: 1.5px solid var(--ink); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .box.now { border-width: 2.5px; }
+  .qitem { display: flex; gap: 10px; align-items: flex-start; border-top: 1px solid var(--rule); padding-top: 10px; }
+  .qitem:first-child { border-top: 0; padding-top: 0; }
+  .qitem .txt { flex: 1 1 auto; min-width: 0; }
+  .tag { font-size: 12px; color: var(--muted); }
+  .sugg { display: flex; gap: 10px; align-items: center; border-top: 1px solid var(--rule); padding-top: 8px; }
+  .sugg input[type="text"] { min-height: 40px; }
+  .sugg .who { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td, th { text-align: left; padding: 6px 4px; border-top: 1px solid var(--rule); vertical-align: top; }
+  th { font-weight: 500; color: var(--muted); font-size: 12px; }
+  .big { font-size: 22px; font-weight: 500; }
+  label.chk { display: flex; gap: 8px; align-items: center; min-height: 40px; }
+  details summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; }
+  .danger { border-color: var(--brick); color: var(--brick); }
+</style>
+</head>
+<body>
+<main id="app"><p class="muted">Loading…</p></main>
+<script type="module" src="js/host.js"></script>
+</body>
+</html>

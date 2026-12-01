@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Tube Feet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { min-height: 100dvh; }
+  main { max-width: 460px; margin: 0 auto; padding: 24px 20px 40px; display: flex; flex-direction: column; gap: 18px; }
+  .top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); gap: 12px; }
+  .q { font-size: 19px; font-weight: 500; line-height: 1.35; }
+  .card { border: 1.5px solid var(--ink); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+  .vote { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .pad-wrap { position: relative; width: 100%; max-width: 380px; aspect-ratio: 1 / 1; margin: 0 auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .pad-wrap svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .opt { position: absolute; width: 28%; transform: translate(-50%, -50%); text-align: center; font-size: 12.5px; line-height: 1.25; pointer-events: none; }
+  .opt.none { border: 1.5px dashed var(--muted); border-radius: 999px; padding: 3px 6px; color: var(--muted); width: 34%; }
+  .opt.near { font-weight: 500; }
+  .you { display: flex; align-items: center; gap: 10px; }
+  .count { font-size: 12px; color: var(--muted); text-align: right; }
+  .center { text-align: center; }
+  .big { font-size: 22px; font-weight: 500; }
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite">
+  <p class="muted">Loading…</p>
+</main>
+<script type="module" src="js/phone.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+{
+  "rules": {
+    ".read": "auth != null && ((auth.token.email == 'postgrowthsg@gmail.com' && auth.token.email_verified == true) || root.child('admins').child(auth.uid).val() == true)",
+    ".write": "auth != null && ((auth.token.email == 'postgrowthsg@gmail.com' && auth.token.email_verified == true) || root.child('admins').child(auth.uid).val() == true)",
+
+    "sessions": {
+      "$sid": {
+        "meta": { ".read": true },
+        "questions": { ".read": true },
+        "cards": { ".read": "auth != null" },
+
+        "counter": {
+          ".read": "auth != null",
+          ".write": "auth != null && root.child('sessions').child($sid).child('meta').exists()",
+          ".validate": "newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+        },
+
+        "feet": {
+          "$uid": {
+            ".read": "auth != null && auth.uid == $uid",
+            ".write": "auth != null && auth.uid == $uid && !data.exists() && root.child('sessions').child($sid).child('meta').exists()",
+            ".validate": "newData.hasChildren(['n', 'at']) && newData.child('n').isNumber() && newData.child('n').val() >= 1 && newData.child('n').val() <= root.child('sessions').child($sid).child('counter').val() && newData.child('at').val() == now",
+            "n": { ".validate": true },
+            "at": { ".validate": true },
+            "$other": { ".validate": false }
+          }
+        },
+
+        "online": {
+          "$uid": {
+            ".write": "auth != null && auth.uid == $uid && root.child('sessions').child($sid).child('feet').child($uid).exists()",
+            ".validate": "newData.isBoolean()"
+          }
+        },
+
+        "names": {
+          "$uid": {
+            ".read": "auth != null && auth.uid == $uid",
+            ".write": "auth != null && auth.uid == $uid && root.child('sessions').child($sid).child('feet').child($uid).exists()",
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30"
+          }
+        },
+
+        "pulls": {
+          "$qid": {
+            "$uid": {
+              ".read": "auth != null && auth.uid == $uid",
+              ".write": "auth != null && auth.uid == $uid && root.child('sessions').child($sid).child('feet').child($uid).exists() && (root.child('sessions').child($sid).child('questions').child($qid).child('phase').val() == 'blind' || root.child('sessions').child($sid).child('questions').child($qid).child('phase').val() == 'live')",
+              ".validate": "newData.hasChildren(['a', 's', 't'])",
+              "a": { ".validate": "newData.isNumber() && newData.val() >= -7 && newData.val() <= 7" },
+              "s": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1" },
+              "t": { ".validate": "newData.val() == now" },
+              "$other": { ".validate": false }
+            }
+          }
+        },
+
+        "events": {
+          "$qid": {
+            "$eid": {
+              ".write": "auth != null && !data.exists() && newData.child('u').val() == auth.uid && root.child('sessions').child($sid).child('feet').child(auth.uid).exists() && (root.child('sessions').child($sid).child('questions').child($qid).child('phase').val() == 'blind' || root.child('sessions').child($sid).child('questions').child($qid).child('phase').val() == 'live')",
+              ".validate": "newData.hasChildren(['u', 'k', 'a', 's', 't'])",
+              "u": { ".validate": "newData.isString()" },
+              "k": { ".validate": "newData.val() == 'start' || newData.val() == 'move' || newData.val() == 'release' || newData.val() == 'renew'" },
+              "a": { ".validate": "newData.isNumber() && newData.val() >= -7 && newData.val() <= 7" },
+              "s": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1" },
+              "t": { ".validate": "newData.val() == now" },
+              "$other": { ".validate": false }
+            }
+          }
+        },
+
+        "sugg": {
+          "$qid": {
+            "$uid": {
+              ".read": "auth != null && auth.uid == $uid",
+              ".write": "auth != null && auth.uid == $uid && root.child('sessions').child($sid).child('feet').child($uid).exists() && root.child('sessions').child($sid).child('questions').child($qid).child('phase').val() == 'suggest'",
+              "$n": { ".validate": "($n == '0' || $n == '1') && newData.isString() && newData.val().length >= 1 && newData.val().length <= 60" }
+            }
+          }
+        },
+
+        "votes": {
+          "$qid": {
+            "$uid": {
+              ".read": "auth != null && auth.uid == $uid",
+              "$cid": {
+                ".write": "auth != null && auth.uid == $uid && root.child('sessions').child($sid).child('feet').child($uid).exists() && root.child('sessions').child($sid).child('questions').child($qid).child('phase').val() == 'filter'",
+                ".validate": "(newData.val() == 'a' || newData.val() == 'd' || newData.val() == 'p') && root.child('sessions').child($sid).child('cards').child($qid).child($cid).exists()"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
