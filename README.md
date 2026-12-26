@@ -2,7 +2,7 @@
 
 A live group decision tool for in-person gatherings, inspired by how a sea star’s tube feet coordinate without a brain.
 
-Everyone in the room is one tube foot. On their own phone, each person drags their foot towards the option they want. On the projected wall, a sea star rights itself and crawls towards a decision, moved only by everyone’s separate pulls. Pulls fade unless renewed, so you can watch the room change its mind.
+Everyone in the room is one tube foot. On their own phone, each person drags their foot towards the option they want. On the projected wall, a sea star crawls towards a decision, moved only by everyone’s separate pulls. Each round opens with an 8-second blind pull, so first instincts are recorded before anyone sees the room. Pulls fade to half unless renewed, so you can watch the room change its mind.
 
 Built for Postgrowth Singapore.
 
