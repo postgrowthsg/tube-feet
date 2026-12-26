@@ -1,56 +1,46 @@
-/* Tube Feet v1.1: approachable but formal. White ground, IBM Plex Sans, ink text, the star's blue as the one accent.
-   Pink and green belong to the wall's tiles only. */
+/* Tube Feet: direction 3. Postgrowth paper + DM Mono, an orange sea star, feet in category colours. */
 :root {
-  --ground: #ffffff;
-  --ink: #2b2724;
-  --muted: #77716a;
-  --line: #e4e1dc;
-  --soft: #f4f3f1;
-  --blue: #2f9bd6;
-  --blue-deep: #1f7fb5;
-  --pale: #b9dcf1;
-  --warn: #b4412f;
-  --f: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --paper: #ffffff;
+  --ink: #26221d;
+  --muted: #6f665b;
+  --rule: rgba(38, 34, 29, 0.18);
+  --trail: rgba(38, 34, 29, 0.28);
+  --star: #d0602f;
+  --star-back: #f2b896;
+  --brick: #9b3428;
+  --tint: #fbeee6;
+  --glow: #f6d3bd;
+  --ok: #4f8a2c;
+  --f: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--f); }
+html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f); }
 body { font-size: 16px; line-height: 1.5; -webkit-text-size-adjust: 100%; }
 button, input, textarea, select { font: inherit; color: inherit; }
-a { color: var(--ink); text-underline-offset: 3px; }
-a:hover { color: var(--blue-deep); }
-h1, h2, h3 { font-weight: 600; line-height: 1.2; margin: 0; }
-h1 { font-size: 24px; }
-h2 { font-size: 19px; }
-p { margin: 0; }
+a { color: var(--ink); }
+a:hover { color: var(--brick); }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 44px; padding: 10px 18px; border: 0; border-radius: 10px;
-  background: var(--soft); cursor: pointer; text-decoration: none; line-height: 1.2; font-weight: 500;
+  min-height: 44px; padding: 10px 18px; border: 1.5px solid var(--ink); border-radius: 999px;
+  background: var(--paper); cursor: pointer; text-decoration: none; line-height: 1.2;
 }
-.btn:hover { background: #eae8e5; }
-.btn:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-.btn.solid { background: var(--ink); color: #fff; }
-.btn.solid:hover { background: #45403b; }
-.btn.blue { background: var(--blue); color: #fff; }
-.btn.blue:hover { background: var(--blue-deep); }
+.btn:hover { background: var(--tint); }
+.btn:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--brick); outline-offset: 2px; }
+.btn.solid { background: var(--ink); color: var(--paper); }
+.btn.solid:hover { background: #3d372f; }
 .btn.small { min-height: 36px; padding: 6px 12px; font-size: 14px; }
-.btn.quiet { background: transparent; color: var(--muted); }
-.btn.quiet:hover { background: var(--soft); color: var(--ink); }
-.btn.danger { background: transparent; color: var(--warn); box-shadow: inset 0 0 0 1.5px var(--warn); }
+.btn.quiet { border-style: dashed; color: var(--muted); border-color: var(--muted); }
 .btn[disabled] { opacity: 0.4; cursor: default; }
 
 .field { display: flex; flex-direction: column; gap: 6px; }
-.field label, .label { font-size: 13px; color: var(--muted); }
-input[type="text"], input[type="number"], textarea, select {
-  width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #d6d3ce; border-radius: 10px; background: var(--ground);
+.field label { font-size: 13px; color: var(--muted); }
+input[type="text"], textarea, select, input[type="number"] {
+  width: 100%; min-height: 44px; padding: 10px 14px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--paper);
 }
-textarea { resize: vertical; }
 .muted { color: var(--muted); }
 .small { font-size: 13px; }
-.hidden, [hidden] { display: none !important; }
-.panel { background: var(--soft); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.spread { display: flex; gap: 12px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
-.tag { font-size: 12px; color: var(--muted); }
-.warn { color: var(--warn); }
+.pill { display: inline-block; border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px 10px; font-size: 13px; }
+.dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: -2px; }
+.hidden { display: none !important; }
+h1, h2, h3 { font-weight: 500; line-height: 1.2; margin: 0; }

@@ -6,36 +6,20 @@
 <title>Tube Feet · results</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <style>
-  main { max-width: 900px; margin: 0 auto; padding: 24px 18px 60px; display: flex; flex-direction: column; gap: 28px; }
-  section.q { display: flex; flex-direction: column; gap: 18px; border-top: 1.5px solid var(--ink); padding-top: 18px; }
-  .round { display: flex; flex-direction: column; gap: 14px; }
-  .round + .round { border-top: 1px solid var(--line); padding-top: 16px; }
-  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
-  .summary > div { background: var(--soft); border-radius: 10px; padding: 10px 12px; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 18px 60px; display: flex; flex-direction: column; gap: 28px; }
+  section.q { display: flex; flex-direction: column; gap: 14px; border-top: 1.5px solid var(--ink); padding-top: 18px; }
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .summary > div { border: 1.5px solid var(--rule); border-radius: 12px; padding: 12px; }
   .summary .k { font-size: 12px; color: var(--muted); }
-  .line { font-size: 17px; }
-  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: start; }
-  .stack { display: flex; flex-direction: column; gap: 8px; }
   .wide { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  td, th { text-align: left; padding: 6px; border-top: 1px solid var(--line); vertical-align: top; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 720px; }
+  td, th { text-align: left; padding: 7px 6px; border-top: 1px solid var(--rule); vertical-align: top; }
   th { font-weight: 500; color: var(--muted); font-size: 12px; }
-  .wide table { min-width: 640px; }
-  .tally td:not(:first-child), .tally th:not(:first-child) { text-align: right; width: 60px; }
-  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; }
-  .closeRow { display: grid; grid-template-columns: 1fr 1.2fr; gap: 10px; align-items: center; }
-  .bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
-  .bar i { display: block; height: 100%; background: var(--blue); }
-  .strips { display: flex; flex-direction: column; gap: 4px; }
-  .strip { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: center; }
-  .strip .nm { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .strip svg { width: 100%; height: 16px; display: block; }
-  .strip.head .axis { position: relative; height: 16px; font-size: 11px; color: var(--muted); }
-  .strip.head .axis span { position: absolute; top: 0; white-space: nowrap; }
-  details summary { cursor: pointer; min-height: 36px; display: flex; align-items: center; }
+  .sw { color: var(--brick); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 </style>
 </head>
 <body>
