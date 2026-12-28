@@ -14,26 +14,26 @@ const STEP4_SECS = 45;     // time left in the round when step 4 starts (the rea
 const STEPS = [
   {
     title: 'You’re one tube foot',
-    body: 'Everyone in the room has the question on their own phone. Drag from the centre of the pad towards the option you want: further means stronger. The first 8 seconds are a <strong>blind pull</strong>. The wall hides every direction, so the room’s first instincts are recorded before anyone can see which way the others lean.',
-    try: 'Try it: drag towards an option on your phone.',
+    body: 'Everyone pulls on their own phone. Drag towards the option you want: further is stronger. For the first 8 seconds the wall hides all directions, so first instincts count before anyone sees the room.',
+    try: 'Drag towards an option.',
     point: 'phone',
   },
   {
     title: 'The reveal',
-    body: 'Now the star wakes up and turns blue. It crawls towards wherever the feet are pulling, all at once. The tiles show where the room leans: pale pink where a few pull, deep pink for more, green when most of the room pulls that way. Names never appear on the wall, only directions.',
-    try: 'Try it: switch to another option and watch the star respond. Your pull counts as much as anyone’s.',
+    body: 'The star turns blue and crawls wherever the room pulls. Tiles show where people lean: pink for a few, deep pink for more, green for most. No names, only directions.',
+    try: 'Switch options and watch the star respond.',
     point: 'wall',
   },
   {
     title: 'Fade and renew',
-    body: 'Lift your finger and your pull fades to half over about 18 seconds, then holds there. Tap the pad to bring it back to full strength, or drag back to the centre to let go. So the star follows the people who keep holding on, and the room can change its mind.',
-    try: 'Try it: let go and watch the line on your phone fade, then tap to renew.',
+    body: 'Let go and your pull fades to half, then holds. Tap to renew it. The star follows whoever keeps holding on.',
+    try: 'Let go, then tap to renew.',
     point: 'phone',
   },
   {
     title: 'Landing, or not yet',
-    body: 'When the star reaches an option and stays there for 2 seconds, the room has decided. If the round’s 60 seconds run out first, the wall says <strong>Not yet</strong>. That’s a result too: the room talks it over, and the facilitator can run it again.',
-    try: 'Watch: some of the room is coming round. Pull with them or against them.',
+    body: 'If the star holds an option for 2 seconds, the room has decided. If time runs out first, it’s <strong>Not yet</strong>: talk it over and run it again.',
+    try: 'Some of the room is coming round. Pull with them or against them.',
     point: 'wall',
   },
 ];
@@ -298,9 +298,9 @@ function renderPop() {
   let body = sp.body, tryLine = sp.try;
   if (last && ended) {
     const o = S.outcome;
-    tryLine = o.kind === 'option' ? `The room reached “${esc(NAMES[o.corner])}”. Afterwards, the facilitator can see how the room’s first instincts (the blind pull) compare with where it ended up.`
-      : o.kind === 'none' ? 'The room landed on “None of these”: a clear no to every option.'
-      : 'This time the room didn’t settle. In a real session the facilitator would invite the room to talk, then run it again.';
+    tryLine = o.kind === 'option' ? `The room chose “${esc(NAMES[o.corner])}”. Afterwards, the facilitator can compare first instincts with the final result.`
+      : o.kind === 'none' ? 'The room chose “None of these”.'
+      : 'No decision this time. In a real session, the room would talk and try again.';
   }
   pop.innerHTML = `
     <div class="tag">Step ${S.step + 1} of ${STEPS.length}</div>

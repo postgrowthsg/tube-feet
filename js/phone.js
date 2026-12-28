@@ -25,7 +25,7 @@ function renderNoCode() {
       <button class="btn solid" type="submit">Go</button>
     </form>
     <div class="card">
-      <p>New to Tube Feet? Try it with a pretend room: your phone and the wall side by side, explained step by step.</p>
+      <p>New here? Try it with a pretend room.</p>
       <a class="btn" href="demo.html">See how it works</a>
     </div>`;
   document.getElementById('codeForm').addEventListener('submit', (e) => {
