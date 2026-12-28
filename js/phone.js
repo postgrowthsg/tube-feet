@@ -23,7 +23,11 @@ function renderNoCode() {
       <div class="field"><label for="code">Session code</label>
       <input id="code" type="text" autocomplete="off" autocapitalize="characters" maxlength="8" required></div>
       <button class="btn solid" type="submit">Go</button>
-    </form>`;
+    </form>
+    <div class="card">
+      <p>New to Tube Feet? Try it with a pretend room: your phone and the wall side by side, explained step by step.</p>
+      <a class="btn" href="demo.html">See how it works</a>
+    </div>`;
   document.getElementById('codeForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const c = document.getElementById('code').value.trim().toUpperCase();

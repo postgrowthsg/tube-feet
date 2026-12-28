@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Tube Feet · how it works</title>
+<meta name="description" content="Try Tube Feet: one phone as one tube foot, a sea star on the wall moved by the whole room.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { min-height: 100dvh; }
+  main { max-width: 1240px; margin: 0 auto; padding: 22px 24px 48px; display: flex; flex-direction: column; gap: 20px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  header p { color: var(--muted); font-size: 15px; }
+
+  .stage { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 28px; align-items: start; }
+  .view { display: flex; flex-direction: column; gap: 8px; }
+  .cap { font-size: 13px; color: var(--muted); }
+  .frame { border-radius: 20px; transition: box-shadow 0.25s; }
+  .view.on .frame { box-shadow: 0 0 0 3px var(--blue); }
+
+  /* the phone */
+  .phone { background: #fff; border: 1px solid #d6d3ce; border-radius: 34px; padding: 26px 18px 22px; display: flex; flex-direction: column; gap: 12px; min-height: 560px; }
+  .phone .top { font-size: 12px; color: var(--muted); text-align: center; }
+  .phone .q { font-size: 19px; font-weight: 600; line-height: 1.3; text-align: center; }
+  .phone .status { text-align: center; font-size: 16px; min-height: 1.5em; }
+  .phone .hint { text-align: center; font-size: 13.5px; color: var(--muted); min-height: 4.2em; }
+  .phone .meter { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); justify-content: center; min-height: 18px; }
+  .phone .meter .bar { width: 120px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .phone .meter .bar i { display: block; height: 100%; background: var(--blue); width: 0; }
+  .pad-wrap { position: relative; width: 100%; aspect-ratio: 428 / 367.2; margin: 0 auto; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+  .pad-wrap:active { cursor: grabbing; }
+  .pad-wrap svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .opt { position: absolute; text-align: center; font-size: 13px; line-height: 1.25; pointer-events: none; }
+  .opt.none { color: var(--muted); }
+  .opt.near { font-weight: 600; color: var(--ink); }
+  .opt.won { font-weight: 600; color: var(--ink); }
+
+  /* the wall */
+  .wall { background: #fff; border: 1px solid #d6d3ce; border-radius: 14px; overflow: hidden; }
+  .wall canvas { display: block; width: 100%; aspect-ratio: 16 / 9; }
+
+  /* the pop-up */
+  .pop { grid-column: 1 / -1; position: relative; background: var(--soft); border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+  .pop > * { max-width: 760px; }
+  .pop::before { content: ""; position: absolute; top: -10px; left: var(--arrow, 150px); width: 20px; height: 20px; background: var(--soft); transform: rotate(45deg); border-radius: 3px; transition: left 0.3s; }
+  .pop .tag { font-size: 13px; }
+  .pop h2 { font-size: 21px; }
+  .pop p { font-size: 16px; line-height: 1.55; }
+  .pop .try { font-weight: 500; }
+  .pop .nav { max-width: none; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+  .dots { display: flex; gap: 6px; margin-right: auto; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: #d6d3ce; }
+  .dots i.on { background: var(--ink); }
+  .btn.pulse { animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 5px rgba(47, 155, 214, 0.35); } }
+  @media (prefers-reduced-motion: reduce) { .btn.pulse { animation: none; box-shadow: 0 0 0 3px rgba(47, 155, 214, 0.45); } .frame, .pop::before { transition: none; } }
+
+  @media (max-width: 900px) {
+    main { padding: 16px 16px 40px; gap: 16px; }
+    .stage { grid-template-columns: 1fr; gap: 16px; }
+    .view.wallv { order: 1; }
+    .pop { order: 2; }
+    .view.phonev { order: 3; }
+    .stage { display: flex; flex-direction: column; }
+    .pop::before { display: none; }
+    .phone { min-height: 0; border-radius: 26px; max-width: 420px; margin: 0 auto; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>How Tube Feet works</h1>
+      <p>A pretend room of ten people. You’re one of them.</p>
+    </div>
+    <a href="./" class="small">← Back to Tube Feet</a>
+  </header>
+  <div class="stage" id="stage">
+    <section class="view phonev" id="phoneView" aria-label="Your phone">
+      <div class="cap">Your phone</div>
+      <div class="frame phone" id="phone"></div>
+    </section>
+    <section class="view wallv" id="wallView" aria-label="The wall">
+      <div class="cap">The wall, projected for the whole room</div>
+      <div class="frame wall"><canvas id="wall" aria-label="The sea star on the wall, moved by everyone’s pulls"></canvas></div>
+    </section>
+    <div class="pop" id="pop" aria-live="polite"></div>
+  </div>
+</main>
+<script type="module" src="js/demo.js"></script>
+</body>
+</html>
